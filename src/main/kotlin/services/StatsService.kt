@@ -1,6 +1,6 @@
 package org.example.services
 
-import CheeseRepo
+import org.example.repository.CheeseRepo
 
 class StatsService(private val repo: CheeseRepo) {
     fun getStats(): String {
@@ -14,7 +14,7 @@ class StatsService(private val repo: CheeseRepo) {
         return """
             📊 Статистика:
             - Всего сыров: ${all.size}
-            - Средний вес: %.0fг [%.0f]
+            - Средний вес: ${"%.0f".format(avgWeight)}г
             - Топ оценка: $topRating
             - По типам: $byType
         """.trimIndent()
